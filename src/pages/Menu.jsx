@@ -4,6 +4,7 @@ import {
   CalendarDays,
   Phone,
   Search,
+  Flame,
   Sparkles,
   UtensilsCrossed,
   X,
@@ -40,6 +41,9 @@ function Menu() {
             item.spanishName,
             item.note,
             item.day,
+            item.options
+            ?.map((option) => `${option.name} ${option.price}`)
+            .join(" "),
             category.name,
             category.spanishName,
             category.description,
@@ -352,6 +356,13 @@ function MenuItemCard({ item }) {
                 Featured
               </span>
             )}
+
+            {item.spicy && (
+              <span className="inline-flex items-center gap-1 bg-[#C6533D]/10 px-2.5 py-1 text-xs font-black uppercase tracking-wide text-[#C6533D]">
+                <Flame className="h-3 w-3" />
+                Hot & Spicy
+              </span>
+            )}
           </div>
 
           {item.spanishName && (
@@ -359,11 +370,32 @@ function MenuItemCard({ item }) {
               {item.spanishName}
             </p>
           )}
+
+          {item.options?.length > 0 && (
+            <div className="mt-5 overflow-hidden border border-[#DCCCB4]">
+              {item.options.map((option) => (
+                <div
+                  key={option.name}
+                  className="flex items-center justify-between gap-4 border-b border-[#DCCCB4] px-4 py-3 last:border-b-0"
+                >
+                  <span className="font-bold text-[#60736F]">
+                    {option.name}
+                  </span>
+
+                  <span className="font-black text-[#174C43]">
+                    ${option.price}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
-        <p className="shrink-0 text-lg font-black text-[#174C43] sm:text-xl">
-          {formatMenuPrice(item)}
-        </p>
+        {!item.options?.length && (
+          <p className="shrink-0 text-lg font-black text-[#174C43] sm:text-xl">
+            {formatMenuPrice(item)}
+          </p>
+        )}
       </div>
 
       <div className="mt-auto pt-5">
