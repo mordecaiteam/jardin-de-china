@@ -4,7 +4,7 @@ import { menuCategories } from "../data/menuData";
 import jardin_de_china_food_2 from '../gallery/jardin_de_china_food_2.jpg';
 import jardin_de_china_food_4 from '../gallery/jardin_de_china_food_4.webp';
 import jardin_de_china_food_1 from '../gallery/jardin_de_china_food_1.jpg';
-
+import SEO from "../components/SEO";
 
 import {
   ArrowRight,
@@ -75,12 +75,18 @@ const menuPreview = menuPreviewCategoryIds
 
 function Home() {
   return (
-    <main className="min-h-screen bg-[#FFF8ED] text-[#18302C]">
+    <>
+      <SEO
+        title="Jardin De China | Chinese & Spanish Restaurant in Corona, Queens"
+        description="Visit Jardin De China in Corona, Queens for Chinese and Spanish cuisine, fried rice, seafood, lunch specials, noodles, takeout, and family-style meals."
+        path="/"
+    />
+    <main className="min-h-screen bg-[#FFF8ED] text-[#18302C]"> 
       {/* Hero */}
       <section className="relative isolate min-h-[88vh] overflow-hidden bg-[#18302C]">
         <img
           src="https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=1800&q=85"
-          alt="Chinese dishes served family style"
+          alt="Chinese and Spanish dishes served family style at Jardin De China"
           className="absolute inset-0 h-full w-full object-cover"
         />
 
@@ -387,6 +393,7 @@ function Home() {
         </div>
       </section>
     </main>
+  </>
   );
 }
 

@@ -7,6 +7,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { restaurantData } from "../data/restaurantData";
+import SEO from "../components/SEO";
 
 const hours = restaurantData.hours;
 const directionsUrl = restaurantData.links.directions;
@@ -29,11 +30,15 @@ const faqs = [
   },
 ];
 
-const address = "Jardin De China, 37-37 Junction Blvd, Corona, NY 11368";
-
-
 function ContactUs() {
   return (
+    <>
+    <SEO
+      title="Jardin De China Hours, Phone & Location | Corona, Queens"
+      description="Find Jardin De China hours, phone number, address, directions, takeout information, and restaurant details for our Corona, Queens location."
+      path="/contactus"
+    />
+
     <main className="bg-[#FFF8ED] text-[#18302C]">
       {/* Hero */}
       <section className="relative isolate min-h-[54vh] overflow-hidden bg-[#18302C]">
@@ -51,13 +56,14 @@ function ContactUs() {
 
         <div className="relative mx-auto flex min-h-[54vh] max-w-7xl items-center px-6 py-24 text-white">
           <div className="max-w-3xl">
-            <p className="text-sm font-black uppercase tracking-[0.3em] text-[#E3AE4F]">
-              Visit {restaurantData.name}
-            </p>
 
             <h1 className="mt-4 text-5xl font-black leading-tight tracking-tight md:text-7xl">
-              We would love to serve you.
+              Jardin De China Hours & Location
             </h1>
+
+            <p className="mt-5 text-xl font-bold text-[#E3AE4F]">
+              We would love to serve you.
+            </p>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">
               Find our location, phone number, restaurant information, and
@@ -92,6 +98,7 @@ function ContactUs() {
             icon={Clock}
             eyebrow="Opening Hours"
             title={restaurantData.hoursSummary}
+            description="View our current daily restaurant hours."
             href="#hours"
             linkText="View details"
           />
@@ -256,6 +263,7 @@ function ContactUs() {
         </div>
       </section>
     </main>
+  </>
   );
 }
 

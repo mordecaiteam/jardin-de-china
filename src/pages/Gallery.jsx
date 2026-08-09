@@ -6,6 +6,7 @@ import {
   galleryData,
 } from "../data/galleryData";
 import { restaurantData } from "../data/restaurantData";
+import SEO from "../components/SEO";
 
 function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -118,6 +119,12 @@ function Gallery() {
   }
 
   return (
+    <>
+    <SEO
+      title="Jardin De China Photos | Food & Restaurant Gallery in Corona, Queens"
+      description="View photos of Jardin De China, its Chinese and Spanish dishes, restaurant dining room, and neighborhood location in Corona, Queens."
+      path="/gallery"
+    />
     <main className="bg-[#FFF8ED] text-[#18302C]">
       {/* Hero */}
       <section className="relative isolate min-h-[55vh] overflow-hidden bg-[#18302C]">
@@ -134,13 +141,13 @@ function Gallery() {
 
         <div className="relative mx-auto flex min-h-[55vh] max-w-7xl items-center px-6 py-24 text-white">
           <div className="max-w-3xl">
-            <p className="text-sm font-black uppercase tracking-[0.3em] text-[#E3AE4F]">
-              {restaurantData.name} Gallery
-            </p>
-
             <h1 className="mt-4 text-5xl font-black leading-tight tracking-tight md:text-7xl">
-              A closer look at our food and neighborhood table.
+              Jardin De China Food & Restaurant Gallery
             </h1>
+
+            <p className="mt-5 text-xl font-bold text-[#E3AE4F]">
+              A closer look at our food and neighborhood table.
+            </p>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">
               Explore Chinese favorites, Latin comfort food, shared meals, and
@@ -206,6 +213,7 @@ function Gallery() {
                 <img
                   src={image.image}
                   alt={image.alt || image.title}
+                  loading="lazy"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
 
@@ -355,6 +363,7 @@ function Gallery() {
         </div>
       )}
     </main>
+    </>
   );
 }
 

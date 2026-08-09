@@ -1,17 +1,23 @@
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
-import Home from './pages/Home';
-import Menu from './pages/Menu';
-import Gallery from './pages/Gallery';
-import About from './pages/About';
-import ContactUs from './pages/ContactUs';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Menu from "./pages/Menu";
+import Gallery from "./pages/Gallery";
+import About from "./pages/About";
+import ContactUs from "./pages/ContactUs";
+
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
+import RestaurantSchema from "./components/RestaurantSchema";
 
 function App() {
   return (
     <BrowserRouter>
+      <RestaurantSchema />
+
       <ScrollToTop />
+
       <Navbar />
 
       <Routes>

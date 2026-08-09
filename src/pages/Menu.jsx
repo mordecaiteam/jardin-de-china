@@ -16,6 +16,7 @@ import {
 } from "../data/menuData";
 import { restaurantData } from "../data/restaurantData";
 import { galleryData } from "../data/galleryData";
+import SEO from "../components/SEO";
 
 function Menu() {
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -91,12 +92,18 @@ function Menu() {
   }
 
   return (
+    <>
+    <SEO
+      title="Jardin De China Menu | Chinese & Spanish Food in Corona, NY"
+      description="Browse the Jardin De China menu with Chinese and Spanish dishes, lunch specials, fried rice, lo mein, seafood, chicken, beef, pork, appetizers, and more."
+      path="/menu"
+    />
     <main className="bg-[#FFF8ED] text-[#18302C]">
       {/* Hero */}
       <section className="relative isolate min-h-[54vh] overflow-hidden bg-[#18302C]">
         <img
           src={galleryData.find((image) => image.id === 1)?.image}
-          alt="Chinese and Latin dishes served together"
+          alt="Chinese and Spanish food from the Jardin De China menu"
           className="absolute inset-0 h-full w-full object-cover"
         />
 
@@ -107,13 +114,14 @@ function Menu() {
 
         <div className="relative mx-auto flex min-h-[54vh] max-w-7xl items-center px-6 py-24 text-white">
           <div className="max-w-3xl">
-            <p className="text-sm font-black uppercase tracking-[0.3em] text-[#E3AE4F]">
-              {restaurantData.name} Menu
-            </p>
 
             <h1 className="mt-4 text-5xl font-black leading-tight tracking-tight md:text-7xl">
-              Find your next favorite dish.
+              Jardin De China Menu
             </h1>
+
+            <p className="mt-5 text-xl font-bold text-[#E3AE4F]">
+              Find your next favorite dish.
+            </p>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">
               Browse daily specials, Chinese entrées, Creole dishes, seafood,
@@ -303,6 +311,7 @@ function Menu() {
         </div>
       </section>
     </main>
+  </>
   );
 }
 

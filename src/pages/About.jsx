@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { restaurantData } from "../data/restaurantData";
 import { galleryData } from "../data/galleryData";
-// import jardin_de_china_food_restaurant_3 from '../gallery/jardin_de_china_food_restaurant_3.jpg'
+import SEO from "../components/SEO";
 import {
   ArrowRight,
   ChefHat,
@@ -64,6 +64,12 @@ const specialties = [
 
 function About() {
   return (
+    <>
+    <SEO
+      title="About Jardin De China | Chinese & Spanish Restaurant in Corona, Queens"
+      description="Learn about Jardin De China, a neighborhood restaurant in Corona, Queens serving Chinese classics, Spanish dishes, seafood, fried rice, noodles, and family meals."
+      path="/about"
+    />
     <main className="bg-[#FFF8ED] text-[#18302C]">
       {/* Hero */}
       <section className="relative isolate min-h-[64vh] overflow-hidden bg-[#18302C]">
@@ -80,13 +86,13 @@ function About() {
 
         <div className="relative mx-auto flex min-h-[64vh] max-w-7xl items-center px-6 py-24 text-white">
           <div className="max-w-3xl">
-            <p className="mb-4 text-sm font-black uppercase tracking-[0.3em] text-[#E3AE4F]">
-              About {restaurantData.name}
-            </p>
-
             <h1 className="text-5xl font-black leading-tight tracking-tight md:text-7xl">
-              Chinese tradition with a Latin neighborhood spirit.
+              About Jardin De China
             </h1>
+
+            <p className="mt-5 text-2xl font-bold leading-tight text-[#E3AE4F] md:text-3xl">
+             Chinese tradition with a Latin neighborhood spirit.
+            </p>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">
               A relaxed destination for comforting Chinese and Latin dishes in
@@ -271,7 +277,7 @@ function About() {
 
           <img
             src={galleryData.find((image) => image.id === 8)?.image}
-            alt="Family-style restaurant meal"
+            alt="Dining area at Jardin De China in Corona, Queens"
             className="h-[500px] w-full object-cover"
           />
         </div>
@@ -316,6 +322,7 @@ function About() {
         </div>
       </section>
     </main>
+    </>
   );
 }
 
